@@ -8,9 +8,11 @@ from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
 import numpy as np
 from openai import OpenAI
-
-app = FastAPI(title="SynapseDecay - Bio-Inspired Agent Memory")
 from fastapi.middleware.cors import CORSMiddleware
+
+import utils.transport
+import utils.session
+app = FastAPI()
 
 app.add_middleware(
     CORSMiddleware,
@@ -22,9 +24,9 @@ app.add_middleware(
 
 # Configuración del cliente LLM (Puedes usar OpenAI, Groq o Gemini)
 # Si no pones API KEY, el sistema funcionará en "Modo Simulación Local" para que nunca falle en el Demo Day.
-API_KEY = os.getenv("LLM_API_KEY", "")
-BASE_URL = os.getenv("LLM_BASE_URL", "https://api.openai.com/v1")
-MODEL_NAME = os.getenv("LLM_MODEL", "gpt-4o-mini")
+API_KEY = os.getenv("API_KEY")
+BASE_URL = os.getenv("BASE_URL")
+MODEL_NAME = os.getenv("MODEL_NAME")
 
 client = OpenAI(api_key=API_KEY, base_url=BASE_URL) if API_KEY else None
 
